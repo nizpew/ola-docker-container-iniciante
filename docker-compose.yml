@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  oladocker:
+    image: oladocker:1.0
+    build: .
+    container_name: oladocker_container
+    ports:
+      - "5000:5000"
+    deploy:
+      resources:
+        limits:
+          memory: 100M
+
