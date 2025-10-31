@@ -1,9 +1,11 @@
 # Olá Docker / Hello Docker
 
+---
+
 ## 🇧🇷 Português
 
-Este é um projeto simples para aprender a criar e rodar containers Docker usando Python e Flask.  
-O container exibe uma mensagem "Olá, Docker!" em um servidor web local.
+Este projeto é um exemplo prático de como criar e rodar **containers Docker** usando **Python** e **Flask**.  
+Ele serve como base para aprender conceitos de containers, Dockerfile e Docker Compose.
 
 ### Estrutura do projeto
 
@@ -12,27 +14,29 @@ O container exibe uma mensagem "Olá, Docker!" em um servidor web local.
 oladocker/
 ├── app.py           # Aplicação Python com Flask
 ├── requirements.txt # Dependências Python
-└── Dockerfile       # Receita para construir a imagem Docker
+├── Dockerfile       # Receita para construir a imagem Docker
+└── docker-compose.yml # Orquestração do container
 
 ````
 
 ### Pré-requisitos
 
 - Docker instalado no sistema
+- Docker Compose instalado
 - Conhecimentos básicos de terminal
 
 ### Como rodar
 
-1. Construir a imagem Docker:
+1. Construir a imagem e iniciar o container via Docker Compose:
 
 ```bash
-docker build -t oladocker:1.0 .
+docker-compose up -d
 ````
 
-2. Rodar o container:
+2. Verificar se o container está rodando:
 
 ```bash
-docker run -d -p 5000:5000 -m 100m oladocker:1.0
+docker ps
 ```
 
 3. Abrir no navegador:
@@ -41,12 +45,20 @@ docker run -d -p 5000:5000 -m 100m oladocker:1.0
 http://localhost:5000
 ```
 
+Você verá a mensagem **"Olá, Docker!"**.
+
+### Parar e remover containers
+
+```bash
+docker-compose down
+```
+
 ---
 
 ## 🇺🇸 English
 
-This is a simple project to learn how to create and run Docker containers using Python and Flask.
-The container displays a "Olá, Docker!" message on a local web server.
+This project is a practical example of how to create and run **Docker containers** using **Python** and **Flask**.
+It serves as a base for learning container concepts, Dockerfile, and Docker Compose.
 
 ### Project structure
 
@@ -54,26 +66,28 @@ The container displays a "Olá, Docker!" message on a local web server.
 oladocker/
 ├── app.py           # Python application using Flask
 ├── requirements.txt # Python dependencies
-└── Dockerfile       # Recipe to build the Docker image
+├── Dockerfile       # Recipe to build the Docker image
+└── docker-compose.yml # Container orchestration
 ```
 
 ### Prerequisites
 
 * Docker installed on your system
+* Docker Compose installed
 * Basic terminal knowledge
 
 ### How to run
 
-1. Build the Docker image:
+1. Build the image and start the container using Docker Compose:
 
 ```bash
-docker build -t oladocker:1.0 .
+docker-compose up -d
 ```
 
-2. Run the container:
+2. Check if the container is running:
 
 ```bash
-docker run -d -p 5000:5000 -m 100m oladocker:1.0
+docker ps
 ```
 
 3. Open in your browser:
@@ -82,6 +96,13 @@ docker run -d -p 5000:5000 -m 100m oladocker:1.0
 http://localhost:5000
 ```
 
+You will see the message **"Olá, Docker!"**.
+
+### Stop and remove containers
+
+```bash
+docker-compose down
 ```
 
----
+```
+
